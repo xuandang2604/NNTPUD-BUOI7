@@ -91,4 +91,18 @@ module.exports = {
         "newpassword phai co it nhat 8 ki tu trong do co it nhat: 1 ki tu hoa, 1 ki tu thuong, 1 ki tu dac biet va 1 ki tu so",
       ),
   ],
+  InventoryOperationValidator: [
+    body("product")
+      .notEmpty()
+      .withMessage("product khong duoc de trong")
+      .bail()
+      .isMongoId()
+      .withMessage("product phai la ID"),
+    body("quantity")
+      .notEmpty()
+      .withMessage("quantity khong duoc de trong")
+      .bail()
+      .isInt({ min: 1 })
+      .withMessage("quantity phai la so nguyen duong"),
+  ],
 };
